@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:DataType="local:MainWindow"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:JenkPlayer"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="JenkPlayer.MainWindow"
+        Width="1000"
+        Height="600"
+        Title="JenkPlayer">
+    <Window.Styles>
+        <Style Selector="Border.navButton">
+            <Setter Property="CornerRadius" Value="20"></Setter>
+            <Setter Property="Background" Value="#cdcdcd"/>
+            <Setter Property="BoxShadow" Value="-20 20 60 #aeaeae, 20 -20 60 #ececec"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+        
+        <Style Selector="Border.navButton Button">
+            <Setter Property="Background" Value="Transparent"></Setter>
+            <Setter Property="BorderThickness" Value="0"></Setter>
+            <Setter Property="CornerRadius" Value="20"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
+        </Style>
+        
+        <Style Selector="Border.mainPanelButton Button">
+            <Setter Property="Background" Value="Transparent"></Setter>
+            <Setter Property="BorderThickness" Value="0"></Setter>
+            <Setter Property="CornerRadius" Value="20"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
+           
+        </Style>
+        
+        <Style Selector="Border.mainPanelButton">
+            <Setter Property="CornerRadius" Value="20"></Setter>
+            <Setter Property="Background" Value="#3f3f3f"/>
+            <Setter Property="BoxShadow" Value="20 20 60 #363636, -20 -20 60 #484848"></Setter>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+        
+        <Style Selector="Border.navTitle">
+           <Setter Property="Padding" Value="9"></Setter>
+            <Setter Property="Background" Value="#e8e8e8"></Setter>
+            <Setter Property="CornerRadius" Value="35"></Setter>
+        </Style>
+        
+        <Style Selector="Border.navTitle-overlay">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#10ffffff" Offset="0"></GradientStop>
+                    <GradientStop Color="#1093a1a1" Offset="1"></GradientStop>
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        
+        <Style Selector="Border.navTitle-inner">
+            <Setter Property="Width" Value="190"/>
+            <Setter Property="Height" Value="254"/>
+            <Setter Property="Background" Value="#e2e0e0"/>
+            <Setter Property="CornerRadius" Value="30"/>
+        </Style>
+        
+        <Style Selector="Border.navTitle-inner TextBlock">
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+        </Style>
+        
+    </Window.Styles>
+    
+    <Grid ColumnDefinitions="220,*">
+        <Border Background="#cdcdcd" Grid.Column="0">
+            <StackPanel Margin="10" Spacing="10">
+                <TextBlock FontFamily="avares://JenkPlayer/Assets/Fonts/DynaPuff/static/DynaPuff-Regular.ttf#DynaPuff" 
+                           Text="Huffer"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="Black"
+                           Margin="0,0,0,5">
+                </TextBlock>
+                    <Border Classes="navButton">
+                        <Button FontFamily="avares://JenkPlayer/Assets/Fonts/DynaPuff/static/DynaPuff-Regular.ttf#DynaPuff" 
+                                Content="Biblioteka"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="Black"
+                                HorizontalAlignment="Stretch"/>
+                    </Border>
+
+                    <Border Classes="navButton">
+                        <Button FontFamily="avares://JenkPlayer/Assets/Fonts/DynaPuff/static/DynaPuff-Regular.ttf#DynaPuff" 
+                                Content="Playlisty"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="Black"
+                                HorizontalAlignment="Stretch"/>
+                    </Border>
+
+                    <Border Classes="navButton">
+                        <Button FontFamily="avares://JenkPlayer/Assets/Fonts/DynaPuff/static/DynaPuff-Regular.ttf#DynaPuff" 
+                                Content="Ustawienia"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="Black"
+                                HorizontalAlignment="Stretch"/>
+                    </Border>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Column="1" Background="#3f3f3f" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+            </Grid.RowDefinitions>
+            <ListBox Grid.Row="0"
+                    ItemsSource="{Binding Songs}"
+                    IsVisible="{Binding HasSongs}"
+                    SelectionChanged="Song_Selected"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Margin="20"
+            >
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:Song">
+                        <Border Padding="10"
+                                Margin="5"
+                                Background="#2a2a2a"
+                                CornerRadius="10">
+                            <TextBlock Text="{Binding Title}"
+                                       Foreground="white">
+                            </TextBlock>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+            <Border Classes="mainPanelButton" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding ShowAddButton}"
+                    >
+                <Button FontFamily="avares://JenkPlayer/Assets/Fonts/DynaPuff/static/DynaPuff-Regular.ttf#DynaPuff" 
+                        Content="Dodaj folder"
+                        Click="AddFolder_Click"
+                        Foreground="White"
+                        Background="Transparent"
+                        BorderThickness="0"></Button>
+            </Border>
+            <Border Grid.Row="1"
+                    Background="#2b2b2b"
+                    Padding="10"
+                    IsVisible="{Binding HasSongs}">
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="10">
+                        <Button Content="⏮" Click="Prev_Click"></Button>
+                        <Button Content="▶" Click="Play_Click"></Button>
+                        <Button Content="⏸" Click="Pause_Click"></Button>
+                        <Button Content="⏹" Click="Stop_Click"></Button>
+                        <Button Content="⏭" Click="Next_Click"></Button>
+                        <Slider Classes="volumeSlider"
+                                Width="100"
+                                Minimum="0"
+                                Maximum="100"
+                                Value='{Binding Volume, Mode=TwoWay}'>
+                        </Slider>
+                    </StackPanel>
+                    
+                    <Slider x:Name="PositionSlider"
+                            Grid.Column="1"
+                            Minimum="0"
+                            IsSnapToTickEnabled="False" 
+                            Margin="20, 0">
+                    </Slider>
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding CurrentTime}"
+                               Foreground="white"
+                               VerticalAlignment="Center"
+                               Width="50">
+                    </TextBlock>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
